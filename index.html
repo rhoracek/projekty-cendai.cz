@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+    <title>Projekty | Cendai – Centrum pro digitalizaci a AI v justici</title>
+    <meta name="description" content="Projekty CENDAI: iPodání – elektronické formuláře pro podání k soudu, iSpis – dálkové nahlížení do soudního spisu, iSoud – asistent soudce pro přípravu podkladů pro rozhodnutí." />
+    <meta name="robots" content="index, follow" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://projekty.cendai.cz/" />
+    <meta property="og:title" content="Projekty | Cendai – Centrum pro digitalizaci a AI v justici" />
+    <meta property="og:image" content="https://cendai.cz/img/logo.jpeg" />
+    <link rel="canonical" href="https://projekty.cendai.cz/" />
+    <link rel="icon" type="image/png" href="/img/favicon.ico" />
+    <link rel="apple-touch-icon" href="/img/favicon.ico" />
+    <style>
+        *, *::before, *::after { box-sizing: border-box; }
+        body {
+            margin: 0;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            color: #0f172a;
+            background: #f8fafc;
+            line-height: 1.6;
+        }
+        a { color: #2563eb; }
+        header {
+            position: sticky; top: 0; z-index: 10;
+            background: rgba(255,255,255,.95);
+            backdrop-filter: blur(8px);
+            box-shadow: 0 1px 2px rgba(15,23,42,.08);
+        }
+        .bar {
+            max-width: 1600px; margin: 0 auto; padding: .25rem 1.5rem;
+            display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+        }
+        .bar img { height: 80px; width: auto; display: block; }
+        nav ul {
+            list-style: none; margin: 0; padding: .375rem .5rem;
+            display: flex; flex-wrap: wrap; gap: .25rem;
+            background: #f1f5f9; border: 1px solid #e2e8f0; border-radius: 9999px;
+        }
+        nav a {
+            display: block; padding: .5rem 1rem; border-radius: 9999px;
+            font-size: .875rem; font-weight: 500; color: #475569; text-decoration: none; white-space: nowrap;
+        }
+        nav a:hover { color: #2563eb; background: #fff; }
+        nav a[aria-current="page"] { color: #2563eb; background: #fff; font-weight: 700; }
+        .hero {
+            background: linear-gradient(135deg, #172554 0%, #1e3a8a 60%, #2563eb 100%);
+            color: #fff; padding: 4.5rem 1.5rem 3.5rem;
+        }
+        .hero .inner, main { max-width: 1100px; margin: 0 auto; }
+        .hero h1 { margin: 0 0 .75rem; font-size: clamp(2rem, 4vw, 3rem); line-height: 1.15; }
+        .hero p { margin: 0; max-width: 46rem; color: #dbeafe; font-size: 1.125rem; }
+        main { padding: 3rem 1.5rem 4rem; }
+        html { scroll-behavior: smooth; }
+        .jump { list-style: none; padding: 0; margin: 1.75rem 0 0; display: flex; flex-wrap: wrap; gap: .75rem; }
+        .jump a {
+            display: inline-block; padding: .5rem 1.25rem; border-radius: 9999px; text-decoration: none;
+            color: #fff; font-weight: 600; border: 1px solid rgba(255,255,255,.35); background: rgba(255,255,255,.08);
+        }
+        .jump a:hover { background: rgba(255,255,255,.2); }
+        .project {
+            background: #fff; border: 1px solid #e2e8f0; border-radius: 1.25rem;
+            box-shadow: 0 1px 3px rgba(15,23,42,.06); margin-bottom: 2.5rem; overflow: hidden;
+            scroll-margin-top: 110px;
+        }
+        .project .head { padding: 2rem 2rem 1.25rem; border-bottom: 1px solid #f1f5f9; background: linear-gradient(180deg, #f8fafc, #fff); }
+        .project .head h2 { margin: 0 0 .5rem; font-size: 1.875rem; line-height: 1.2; }
+        .project .lead { margin: 0; font-size: 1.125rem; color: #334155; }
+        .project .body { padding: 1.5rem 2rem 2rem; }
+        .project .body > p { color: #334155; margin: 0 0 1rem; }
+        .project h3 { margin: 1.75rem 0 .75rem; font-size: 1.125rem; }
+        .points { margin: 0; padding-left: 1.25rem; color: #334155; }
+        .points li { margin-bottom: .4rem; }
+        .steps { margin: 0; padding-left: 1.5rem; color: #334155; }
+        .steps li { margin-bottom: .6rem; padding-left: .25rem; }
+        .notice {
+            margin: 1.25rem 0; padding: 1rem 1.25rem; border-left: 4px solid #2563eb;
+            background: #eff6ff; border-radius: .5rem; color: #1e3a8a;
+        }
+        .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; margin-top: 1.75rem; }
+        .btn {
+            display: inline-flex; align-items: center; padding: .75rem 1.5rem; border-radius: .75rem;
+            background: #2563eb; color: #fff; font-weight: 700; font-size: .9rem; text-decoration: none;
+            box-shadow: 0 4px 10px rgba(37,99,235,.25);
+        }
+        .btn:hover { background: #1d4ed8; }
+        .btn.disabled { background: #e2e8f0; color: #64748b; box-shadow: none; cursor: default; }
+        .hint { color: #64748b; font-size: .875rem; }
+        .news { margin-top: 1.5rem; border: 1px solid #e2e8f0; border-radius: .75rem; background: #f8fafc; }
+        .news summary {
+            cursor: pointer; padding: 1rem 1.25rem; font-weight: 700; color: #1e3a8a; list-style: none;
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        .news summary::-webkit-details-marker { display: none; }
+        .news summary::after { content: "+"; font-size: 1.25rem; line-height: 1; color: #2563eb; }
+        .news[open] summary::after { content: "−"; }
+        .news[open] summary { border-bottom: 1px solid #e2e8f0; }
+        .news-list { list-style: none; margin: 0; padding: .5rem 1.25rem 1rem; }
+        .news-list li { padding: .75rem 0; border-bottom: 1px dashed #e2e8f0; }
+        .news-list li:last-child { border-bottom: 0; }
+        .news-list time { display: block; font-size: .8rem; font-weight: 700; color: #2563eb; }
+        .news-list p { margin: .25rem 0 0; color: #334155; }
+        .news-list .empty { color: #64748b; font-style: italic; }
+        @media (max-width: 640px) {
+            .project .head, .project .body { padding-left: 1.25rem; padding-right: 1.25rem; }
+        }
+        .tag {
+            display: inline-block; margin-bottom: .75rem; padding: .125rem .625rem; border-radius: 9999px;
+            font-size: .75rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase;
+            background: #dbeafe; color: #1d4ed8;
+        }
+        footer { border-top: 1px solid #e2e8f0; padding: 2rem 1.5rem; text-align: center; color: #64748b; font-size: .875rem; }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="bar">
+            <a href="https://cendai.cz/" aria-label="Cendai – úvodní stránka"><img src="/img/logonavf.png" alt="Cendai" /></a>
+            <nav aria-label="Hlavní menu">
+                <ul>
+                    <li><a href="https://cendai.cz/hub">Centrum dění</a></li>
+                    <li><a href="https://projekty.cendai.cz/" aria-current="page">Projekty</a></li>
+                    <li><a href="https://cendai.cz/#o-nas">O nás</a></li>
+                    <li><a href="https://cendai.cz/#ukoly">Naše úkoly</a></li>
+                    <li><a href="https://cendai.cz/#rizika">Rizika AI</a></li>
+                    <li><a href="https://cendai.cz/#tym">Tým</a></li>
+                    <li><a href="https://cendai.cz/#novinky">Novinky</a></li>
+                    <li><a href="https://cendai.cz/podpora">Podpoř nás!</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="inner">
+            <h1>Projekty</h1>
+            <p>CENDAI připravuje tři navazující projekty digitální justice. Ty mají usnadnit cestu k soudu, zpřístupnit soudní spis na dálku a ulehčit soudcům přípravu podkladů pro rozhodnutí. Každý projekt nejprve vzniká jako ověření konceptu (Proof of Concept). Teprve po jeho vyhodnocení se zpracuje projekt pro produkční prostředí justice.</p>
+            <ul class="jump">
+                <li><a href="#ipodani">iPodání</a></li>
+                <li><a href="#ispis">iSpis</a></li>
+                <li><a href="#isoud">iSoud</a></li>
+            </ul>
+        </div>
+    </section>
+
+    <main>
+        <!-- ============ iPodání ============ -->
+        <article class="project" id="ipodani">
+            <div class="head">
+                <span class="tag">Příprava · Proof of Concept</span>
+                <h2>iPodání</h2>
+                <p class="lead">Elektronické formuláře pro podání k soudu: strukturovaně, srozumitelně a uživatelsky přívětivě.</p>
+            </div>
+            <div class="body">
+                <p>Kdo se obrací na soud bez advokáta, často neví, co všechno má podání obsahovat, jaké přílohy připojit a jak formulovat návrh. Neúplná podání pak soud musí vracet k doplnění, což řízení prodlužuje a zatěžuje obě strany. Projekt iPodání proto připravuje a zavádí elektronické formuláře, které uživatele podáním provedou krok za krokem.</p>
+                <p>Formuláře se ptají jen na údaje, které jsou pro daný typ podání skutečně potřeba. Vysvětlují, co se jimi myslí, a už při vyplňování upozorní na chybějící náležitosti. Výsledkem je podání, které je úplné, přehledně uspořádané a pro soud lépe projednatelné.</p>
+                <h3>Cíle projektu</h3>
+                <ul class="points">
+                    <li>usnadnit přístup k soudu zejména osobám, které nejsou zastoupeny advokátem,</li>
+                    <li>zvýšit úplnost a projednatelnost podání a omezit potřebu jejich doplňování,</li>
+                    <li>zpřístupnit formuláře prostřednictvím Portálu podnikatele a webu spravovaného Ministerstvem spravedlnosti.</li>
+                </ul>
+                <div class="actions">
+                    <!-- Odkaz doplňte do href a odstraňte třídu "disabled" a atribut aria-disabled. -->
+                    <a class="btn disabled" aria-disabled="true">Web projektu – odkaz bude doplněn</a>
+                </div>
+                <details class="news">
+                    <summary>Novinky o projektu iPodání</summary>
+                    <ul class="news-list">
+                        <!-- Novinku přidejte jako: <li><time datetime="2026-12-15">15. 12. 2026</time><p>Text novinky.</p></li> -->
+                        <li class="empty">Novinky k projektu zatím nebyly zveřejněny.</li>
+                    </ul>
+                </details>
+            </div>
+        </article>
+
+        <!-- ============ iSpis ============ -->
+        <article class="project" id="ispis">
+            <div class="head">
+                <span class="tag">Příprava · Proof of Concept</span>
+                <h2>iSpis</h2>
+                <p class="lead">Bezpečné nahlížení do soudního spisu na dálku pro osoby, které k tomu mají oprávnění.</p>
+            </div>
+            <div class="body">
+                <p>Nahlížení do spisu dnes často vyžaduje osobní návštěvu soudu, domluvu termínu a čas strávený cestou. Projekt iSpis má oprávněným osobám umožnit dálkový přístup ke spisu, tedy zejména účastníkům řízení a jejich zástupcům. Spis tak uvidí z vlastního počítače, kdykoli to potřebují.</p>
+                <p>Klíčovým požadavkem je, aby dálkový přístup nesnížil úroveň ochrany, kterou spis požívá dnes. Řešení proto musí spolehlivě ověřit, kdo do spisu nahlíží a zda je k tomu oprávněn, a zpřístupnit mu jen to, co vidět smí. Zároveň musí chránit osobní údaje a další zájmy chráněné právními předpisy.</p>
+                <h3>Cíle projektu</h3>
+                <ul class="points">
+                    <li>umožnit oprávněným osobám nahlížet do soudního spisu dálkovým přístupem,</li>
+                    <li>zachovat ochranu osobních údajů a dalších zájmů chráněných právními předpisy,</li>
+                    <li>snížit administrativní zátěž soudních kanceláří spojenou s osobním nahlížením.</li>
+                </ul>
+                <div class="actions">
+                    <!-- Odkaz doplňte do href a odstraňte třídu "disabled" a atribut aria-disabled. -->
+                    <a class="btn disabled" aria-disabled="true">Web projektu – odkaz bude doplněn</a>
+                </div>
+                <details class="news">
+                    <summary>Novinky o projektu iSpis</summary>
+                    <ul class="news-list">
+                        <li class="empty">Novinky k projektu zatím nebyly zveřejněny.</li>
+                    </ul>
+                </details>
+            </div>
+        </article>
+
+        <!-- ============ iSoud ============ -->
+        <article class="project" id="isoud">
+            <div class="head">
+                <span class="tag">Zkušební provoz · Proof of Concept</span>
+                <h2>iSoud – asistent soudce</h2>
+                <p class="lead">Nástroj využívající umělou inteligenci k přípravě podkladů pro rozhodnutí soudu. Soudci slouží výhradně jako podpůrný prostředek.</p>
+            </div>
+            <div class="body">
+                <p>Soudci a jejich asistenti věnují velkou část času rutinní přípravě textu rozhodnutí, tedy shrnutí průběhu řízení, rešerši judikatury a stavbě odůvodnění. iSoud tuto práci zkracuje, aby se uvolněný čas mohl věnovat kvalitě odůvodnění, složitým věcem a zkrácení délky řízení. Aplikace pracuje v roli soudu prvního stupně i odvolacího soudu a celé prostředí se zvolené roli přizpůsobí.</p>
+                <div class="notice">
+                    <strong>Rozhoduje vždy soudce.</strong> iSoud nenahrazuje soudce a nerozhoduje o právech a povinnostech. Výsledek řízení nepředjímá a podklady připravuje jen pro variantu, kterou zvolí soudce. Rozhodovací činnost zůstává v plném rozsahu vyhrazena soudci, který za obsah i formu rozhodnutí plně odpovídá. Systém bude dostupný pouze z justiční sítě.
+                </div>
+
+                <h3>Jak se s iSoudem pracuje</h3>
+                <ol class="steps">
+                    <li><strong>Vložení podkladů.</strong> Soudce nebo asistent vloží podklady ze spisu. U soudu prvního stupně jde o žalobu, vyjádření a případně repliku či dupliku, u odvolacího soudu o napadené rozhodnutí a odvolání.</li>
+                    <li><strong>Shrnutí.</strong> Aplikace připraví shrnutí dosavadního průběhu řízení. Uživatel volí stručnější nebo podrobnější rozsah a může určit prioritní otázku.</li>
+                    <li><strong>Volba varianty.</strong> Soudce sám zvolí, jak hodlá rozhodnout. U odvolacího soudu volí mezi potvrzením, změnou a zrušením s vrácením věci, u soudu prvního stupně mezi vyhověním, částečným vyhověním, zamítnutím a částečným zamítnutím.</li>
+                    <li><strong>Judikatura a koncept.</strong> Aplikace vyhledá relevantní rozhodnutí vyšších soudů, ověří jejich existenci a připraví strukturovaný koncept odůvodnění.</li>
+                    <li><strong>Přezkum soudcem.</strong> Soudce koncept kriticky zhodnotí, upraví a teprve poté rozhodnutí vydá.</li>
+                </ol>
+
+                <h3>Ochrana údajů</h3>
+                <ul class="points">
+                    <li>Před zpracováním aplikace rozpozná a nahradí zástupnými označeními rodné číslo, datum narození, IČO, číslo účtu, e-mail, telefon, adresu, jméno a příjmení a obchodní firmu. Do výstupu se skutečné hodnoty doplní zpět.</li>
+                    <li>Automatické nahrazení nemůže být úplné, protože jména a názvy firem nelze v českém textu rozpoznat spolehlivě. Povinnost vkládat anonymizované podklady proto trvá a aplikace na ni při vkládání upozorňuje.</li>
+                    <li>Nahrané soubory se neukládají na disk a po vytěžení textu zanikají.</li>
+                    <li>Provozní záznam neobsahuje text písemností, jen čas, uživatele a rozsah ve znacích. Po uplynutí lhůty se automaticky maže.</li>
+                    <li>Výsledky vidí jen jejich autor. Administrátor vidí datum, typ a rozsah zpracování, nikoli obsah.</li>
+                    <li>Přihlášení vyžaduje heslo a šestimístný kód zaslaný e-mailem, platný 10 minut. E-mail uvádí i IP adresu, ze které přihlášení proběhlo.</li>
+                </ul>
+
+                <h3>Kvalita a transparentnost výstupů</h3>
+                <ul class="points">
+                    <li>Citovaná judikatura se před uvedením ověřuje v databázích soudních rozhodnutí a doplňuje se k ní odkaz. Neověřené rozhodnutí aplikace neuvede.</li>
+                    <li>Každý výstup je na začátku i na konci označen jako obsah vytvořený umělou inteligencí, a to i ve staženém dokumentu DOCX.</li>
+                    <li>Výstup uzavírá doložka o zpracování. Ta uvádí spisovou značku, datum a čas zpracování, verzi systému a použitý jazykový model a vložené podklady. Dále uvádí zvolený rozsah shrnutí, způsob rozhodnutí a prioritní otázku, údaje o pseudonymizaci a o ověření judikatury a informaci o tom, kdo výstup interpretuje a komu je jeho použití v řízení procesně přičitatelné.</li>
+                </ul>
+
+                <div class="actions">
+                    <a class="btn" href="https://rozhodnuti.cendai.cz" target="_blank" rel="noopener">Přejít do aplikace iSoud</a>
+                    <span class="hint">Přístup mají pouze přihlášení soudní pracovníci.</span>
+                </div>
+                <details class="news">
+                    <summary>Novinky o projektu iSoud</summary>
+                    <ul class="news-list">
+                        <li class="empty">Novinky k projektu zatím nebyly zveřejněny.</li>
+                    </ul>
+                </details>
+            </div>
+        </article>
+    </main>
+
+    <footer>
+        © Cendai – Centrum pro digitalizaci a umělou inteligenci v justici · <a href="mailto:office@cendai.cz">office@cendai.cz</a>
+    </footer>
+</body>
+</html>
