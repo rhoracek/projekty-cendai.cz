@@ -135,8 +135,8 @@
 
     <section class="hero">
         <div class="inner">
-            <h1>Projekty</h1>
-            <p>CENDAI připravuje tři navazující projekty digitální justice. Ty mají usnadnit cestu k soudu, zpřístupnit soudní spis na dálku a ulehčit soudcům přípravu podkladů pro rozhodnutí. Každý projekt nejprve vzniká jako ověření konceptu (Proof of Concept). Teprve po jeho vyhodnocení se zpracuje projekt pro produkční prostředí justice.</p>
+            <h1 data-edit="hero.title">Projekty</h1>
+            <p data-edit="hero.text">CENDAI připravuje tři navazující projekty digitální justice. Ty mají usnadnit cestu k soudu, zpřístupnit soudní spis na dálku a ulehčit soudcům přípravu podkladů pro rozhodnutí. Každý projekt nejprve vzniká jako ověření konceptu (Proof of Concept). Teprve po jeho vyhodnocení se zpracuje projekt pro produkční prostředí justice.</p>
             <ul class="jump">
                 <li><a href="#ipodani">iPodání</a></li>
                 <li><a href="#ispis">iSpis</a></li>
@@ -149,11 +149,12 @@
         <!-- ============ iPodání ============ -->
         <article class="project" id="ipodani">
             <div class="head">
-                <span class="tag">Příprava · Proof of Concept</span>
-                <h2>iPodání</h2>
-                <p class="lead">Elektronické formuláře pro podání k soudu: strukturovaně, srozumitelně a uživatelsky přívětivě.</p>
+                <span class="tag" data-edit="ipodani.tag">Příprava · Proof of Concept</span>
+                <h2 data-edit="ipodani.title">iPodání</h2>
+                <p class="lead" data-edit="ipodani.lead">Elektronické formuláře pro podání k soudu: strukturovaně, srozumitelně a uživatelsky přívětivě.</p>
             </div>
             <div class="body">
+                <div class="rich" data-edit="ipodani.body" data-edit-type="html">
                 <p>Kdo se obrací na soud bez advokáta, často neví, co všechno má podání obsahovat, jaké přílohy připojit a jak formulovat návrh. Neúplná podání pak soud musí vracet k doplnění, což řízení prodlužuje a zatěžuje obě strany. Projekt iPodání proto připravuje a zavádí elektronické formuláře, které uživatele podáním provedou krok za krokem.</p>
                 <p>Formuláře se ptají jen na údaje, které jsou pro daný typ podání skutečně potřeba. Vysvětlují, co se jimi myslí, a už při vyplňování upozorní na chybějící náležitosti. Výsledkem je podání, které je úplné, přehledně uspořádané a pro soud lépe projednatelné.</p>
                 <h3>Cíle projektu</h3>
@@ -162,14 +163,14 @@
                     <li>zvýšit úplnost a projednatelnost podání a omezit potřebu jejich doplňování,</li>
                     <li>zpřístupnit formuláře prostřednictvím Portálu podnikatele a webu spravovaného Ministerstvem spravedlnosti.</li>
                 </ul>
+                </div>
                 <div class="actions">
-                    <!-- Odkaz doplňte do href a odstraňte třídu "disabled" a atribut aria-disabled. -->
-                    <a class="btn disabled" aria-disabled="true">Web projektu – odkaz bude doplněn</a>
+                    <a class="btn" data-edit="ipodani.link_label" data-edit-href="ipodani.link_url">Web projektu</a>
+                    <span class="hint" data-edit="ipodani.link_hint">Odkaz bude doplněn.</span>
                 </div>
                 <details class="news">
-                    <summary>Novinky o projektu iPodání</summary>
-                    <ul class="news-list">
-                        <!-- Novinku přidejte jako: <li><time datetime="2026-12-15">15. 12. 2026</time><p>Text novinky.</p></li> -->
+                    <summary data-edit="ipodani.news_title">Novinky o projektu iPodání</summary>
+                    <ul class="news-list" data-edit="ipodani.news" data-edit-type="html">
                         <li class="empty">Novinky k projektu zatím nebyly zveřejněny.</li>
                     </ul>
                 </details>
@@ -179,11 +180,12 @@
         <!-- ============ iSpis ============ -->
         <article class="project" id="ispis">
             <div class="head">
-                <span class="tag">Příprava · Proof of Concept</span>
-                <h2>iSpis</h2>
-                <p class="lead">Bezpečné nahlížení do soudního spisu na dálku pro osoby, které k tomu mají oprávnění.</p>
+                <span class="tag" data-edit="ispis.tag">Příprava · Proof of Concept</span>
+                <h2 data-edit="ispis.title">iSpis</h2>
+                <p class="lead" data-edit="ispis.lead">Bezpečné nahlížení do soudního spisu na dálku pro osoby, které k tomu mají oprávnění.</p>
             </div>
             <div class="body">
+                <div class="rich" data-edit="ispis.body" data-edit-type="html">
                 <p>Nahlížení do spisu dnes často vyžaduje osobní návštěvu soudu, domluvu termínu a čas strávený cestou. Projekt iSpis má oprávněným osobám umožnit dálkový přístup ke spisu, tedy zejména účastníkům řízení a jejich zástupcům. Spis tak uvidí z vlastního počítače, kdykoli to potřebují.</p>
                 <p>Klíčovým požadavkem je, aby dálkový přístup nesnížil úroveň ochrany, kterou spis požívá dnes. Řešení proto musí spolehlivě ověřit, kdo do spisu nahlíží a zda je k tomu oprávněn, a zpřístupnit mu jen to, co vidět smí. Zároveň musí chránit osobní údaje a další zájmy chráněné právními předpisy.</p>
                 <h3>Cíle projektu</h3>
@@ -192,13 +194,14 @@
                     <li>zachovat ochranu osobních údajů a dalších zájmů chráněných právními předpisy,</li>
                     <li>snížit administrativní zátěž soudních kanceláří spojenou s osobním nahlížením.</li>
                 </ul>
+                </div>
                 <div class="actions">
-                    <!-- Odkaz doplňte do href a odstraňte třídu "disabled" a atribut aria-disabled. -->
-                    <a class="btn disabled" aria-disabled="true">Web projektu – odkaz bude doplněn</a>
+                    <a class="btn" data-edit="ispis.link_label" data-edit-href="ispis.link_url">Web projektu</a>
+                    <span class="hint" data-edit="ispis.link_hint">Odkaz bude doplněn.</span>
                 </div>
                 <details class="news">
-                    <summary>Novinky o projektu iSpis</summary>
-                    <ul class="news-list">
+                    <summary data-edit="ispis.news_title">Novinky o projektu iSpis</summary>
+                    <ul class="news-list" data-edit="ispis.news" data-edit-type="html">
                         <li class="empty">Novinky k projektu zatím nebyly zveřejněny.</li>
                     </ul>
                 </details>
@@ -208,11 +211,12 @@
         <!-- ============ iSoud ============ -->
         <article class="project" id="isoud">
             <div class="head">
-                <span class="tag">Zkušební provoz · Proof of Concept</span>
-                <h2>iSoud – asistent soudce</h2>
-                <p class="lead">Nástroj využívající umělou inteligenci k přípravě podkladů pro rozhodnutí soudu. Soudci slouží výhradně jako podpůrný prostředek.</p>
+                <span class="tag" data-edit="isoud.tag">Zkušební provoz · Proof of Concept</span>
+                <h2 data-edit="isoud.title">iSoud – asistent soudce</h2>
+                <p class="lead" data-edit="isoud.lead">Nástroj využívající umělou inteligenci k přípravě podkladů pro rozhodnutí soudu. Soudci slouží výhradně jako podpůrný prostředek.</p>
             </div>
             <div class="body">
+                <div class="rich" data-edit="isoud.body" data-edit-type="html">
                 <p>Soudci a jejich asistenti věnují velkou část času rutinní přípravě textu rozhodnutí, tedy shrnutí průběhu řízení, rešerši judikatury a stavbě odůvodnění. iSoud tuto práci zkracuje, aby se uvolněný čas mohl věnovat kvalitě odůvodnění, složitým věcem a zkrácení délky řízení. Aplikace pracuje v roli soudu prvního stupně i odvolacího soudu a celé prostředí se zvolené roli přizpůsobí.</p>
                 <div class="notice">
                     <strong>Rozhoduje vždy soudce.</strong> iSoud nenahrazuje soudce a nerozhoduje o právech a povinnostech. Výsledek řízení nepředjímá a podklady připravuje jen pro variantu, kterou zvolí soudce. Rozhodovací činnost zůstává v plném rozsahu vyhrazena soudci, který za obsah i formu rozhodnutí plně odpovídá. Systém bude dostupný pouze z justiční sítě.
@@ -243,14 +247,14 @@
                     <li>Každý výstup je na začátku i na konci označen jako obsah vytvořený umělou inteligencí, a to i ve staženém dokumentu DOCX.</li>
                     <li>Výstup uzavírá doložka o zpracování. Ta uvádí spisovou značku, datum a čas zpracování, verzi systému a použitý jazykový model a vložené podklady. Dále uvádí zvolený rozsah shrnutí, způsob rozhodnutí a prioritní otázku, údaje o pseudonymizaci a o ověření judikatury a informaci o tom, kdo výstup interpretuje a komu je jeho použití v řízení procesně přičitatelné.</li>
                 </ul>
-
+                </div>
                 <div class="actions">
-                    <a class="btn" href="https://rozhodnuti.cendai.cz" target="_blank" rel="noopener">Přejít do aplikace iSoud</a>
-                    <span class="hint">Přístup mají pouze přihlášení soudní pracovníci.</span>
+                    <a class="btn" data-edit="isoud.link_label" data-edit-href="isoud.link_url" href="https://rozhodnuti.cendai.cz" target="_blank" rel="noopener">Přejít do aplikace iSoud</a>
+                    <span class="hint" data-edit="isoud.link_hint">Přístup mají pouze přihlášení soudní pracovníci.</span>
                 </div>
                 <details class="news">
-                    <summary>Novinky o projektu iSoud</summary>
-                    <ul class="news-list">
+                    <summary data-edit="isoud.news_title">Novinky o projektu iSoud</summary>
+                    <ul class="news-list" data-edit="isoud.news" data-edit-type="html">
                         <li class="empty">Novinky k projektu zatím nebyly zveřejněny.</li>
                     </ul>
                 </details>
@@ -261,5 +265,6 @@
     <footer>
         © Cendai – Centrum pro digitalizaci a umělou inteligenci v justici · <a href="mailto:office@cendai.cz">office@cendai.cz</a>
     </footer>
+    <script src="/assets/projekty-edit.js" defer></script>
 </body>
 </html>
