@@ -1,0 +1,4 @@
+# Obsah a účty vznikají až na serveru – do repozitáře nepatří.
+*
+!.htaccess
+!.gitignore

@@ -1,24 +1,26 @@
 /*
- * Redakční úpravy webu projekty.cendai.cz.
+ * Redakční úpravy webu projekty.cendai.cz – samostatná administrace,
+ * nezávislá na cendai.cz (vlastní účty, přihlášení i úložiště).
  *
- * Využívá redakční systém hlavního webu cendai.cz (přihlášení i data jsou tam):
- *   - obsah:      GET  /api/edit/get_section.php?section=projekty
- *   - uložení:    POST /api/edit/save_section.php  (kontrola oprávnění + log změn na serveru)
- *   - oprávnění:  GET  /api/admin/auth/me.php      (user.can_edit_web, stejně jako hlavní aplikace)
+ * Serverová část je ve složce /api:
+ *   - content.php  GET   obsah stránky (veřejně)
+ *   - save.php     POST  uložení obsahu (jen přihlášený administrátor)
+ *   - me.php       GET   přihlášený uživatel / zda je potřeba založit prvního administrátora
+ *   - login.php, logout.php, setup.php
+ *
+ * Přihlašovací okno otevře odkaz „Administrace“ v patičce (nebo adresa …/#admin).
  *
  * Editovatelné prvky jsou v HTML označeny atributem data-edit="klíč".
  *   data-edit-type="html"  -> formátovaný blok (odstavce, seznamy, tučné písmo, odkazy)
  *   bez typu               -> prostý text
  *   data-edit-href="klíč"  -> adresa odkazu (upravuje se tlačítkem „Odkaz“)
- * Text v HTML slouží jako výchozí obsah, dokud není v databázi uložena jiná verze.
+ * Text v HTML slouží jako výchozí obsah, dokud není uložena jiná verze.
  */
 (function () {
     'use strict';
 
-    var SECTION = 'projekty';
-    // Redakční systém běží na cendai.cz; pro test lze přepsat přes window.CENDAI_API.
-    var API = window.CENDAI_API || 'https://cendai.cz/api';
-    var state = { data_cz: {}, data_en: {}, styles: {}, is_visible: 1 };
+    var API = window.PROJEKTY_API || '/api';
+    var state = { fields: {} };
     var defaults = null;
     var editing = false;
 
@@ -124,15 +126,12 @@
     function load() {
         defaults = collect();
         apply(defaults);
-        return fetch(API + '/edit/get_section.php?section=' + SECTION, { credentials: 'omit' })
+        return fetch(API + '/content.php', { credentials: 'same-origin', cache: 'no-store' })
             .then(function (r) { return r.json(); })
             .then(function (res) {
                 if (res && res.success && res.data) {
-                    state.data_cz = res.data.data_cz || {};
-                    state.data_en = res.data.data_en || {};
-                    state.styles = res.data.styles || {};
-                    state.is_visible = res.data.is_visible == null ? 1 : parseInt(res.data.is_visible, 10);
-                    apply(state.data_cz);
+                    state.fields = res.data;
+                    apply(state.fields);
                 }
             })
             .catch(function () { /* bez spojení s API zůstává výchozí obsah */ });
@@ -140,9 +139,12 @@
 
     /* ---------------- Rozhraní pro úpravy ---------------- */
 
-    var bar, btnToggle, btnSave, btnCancel, statusEl, snapshot;
+    var bar, btnToggle, btnSave, btnCancel, btnLogout, statusEl, userEl, snapshot;
+    var stylesInjected = false, toolsBuilt = false, loginModal = null;
 
     function injectStyles() {
+        if (stylesInjected) return;
+        stylesInjected = true;
         var css = ''
             + '.cms-bar{position:fixed;right:1.25rem;bottom:1.25rem;z-index:1000;display:flex;gap:.5rem;align-items:center;'
             + 'background:#0f172a;color:#fff;padding:.6rem;border-radius:1rem;box-shadow:0 10px 30px rgba(15,23,42,.35);font:600 .85rem system-ui,sans-serif}'
@@ -155,7 +157,18 @@
             + 'body.cms-editing .hero [data-edit]{outline-color:#67e8f9}'
             + '.cms-tool{display:inline-flex;gap:.4rem;margin:.5rem 0 0}'
             + '.cms-tool button{border:1px solid #06b6d4;background:#ecfeff;color:#0e7490;border-radius:.5rem;padding:.3rem .7rem;font:600 .8rem system-ui,sans-serif;cursor:pointer}'
-            + 'body:not(.cms-editing) .cms-tool{display:none}';
+            + 'body:not(.cms-editing) .cms-tool{display:none}'
+            + '.cms-user{padding:0 .4rem;color:#67e8f9;font-weight:600;white-space:nowrap}'
+            + '.cms-modal{position:fixed;inset:0;z-index:1100;display:flex;align-items:center;justify-content:center;padding:1rem;background:rgba(15,23,42,.55);backdrop-filter:blur(4px)}'
+            + '.cms-modal form{width:100%;max-width:24rem;background:#fff;border-radius:1rem;padding:2rem;box-shadow:0 20px 50px rgba(15,23,42,.35);font-family:system-ui,sans-serif}'
+            + '.cms-modal h2{margin:0 0 .25rem;font-size:1.375rem;color:#0f172a}.cms-modal p.sub{margin:0 0 1.25rem;color:#64748b;font-size:.9rem}'
+            + '.cms-modal label{display:block;font-size:.8rem;font-weight:700;color:#334155;margin:.9rem 0 .3rem}'
+            + '.cms-modal input{width:100%;padding:.7rem .85rem;border:1px solid #cbd5e1;border-radius:.6rem;font:inherit;font-size:.95rem}'
+            + '.cms-modal input:focus{outline:2px solid #2563eb;outline-offset:1px;border-color:#2563eb}'
+            + '.cms-modal .err{min-height:1.25rem;margin:.9rem 0 0;color:#dc2626;font-size:.85rem}'
+            + '.cms-modal .row{display:flex;gap:.6rem;justify-content:flex-end;margin-top:1rem}'
+            + '.cms-modal button{border:0;border-radius:.6rem;padding:.65rem 1.1rem;font:700 .9rem system-ui,sans-serif;cursor:pointer}'
+            + '.cms-modal .go{background:#2563eb;color:#fff}.cms-modal .go[disabled]{opacity:.6;cursor:wait}.cms-modal .no{background:#f1f5f9;color:#334155}';
         var st = document.createElement('style');
         st.textContent = css;
         document.head.appendChild(st);
@@ -172,8 +185,9 @@
         return b;
     }
 
-    function buildBar() {
+    function buildBar(user) {
         injectStyles();
+        if (bar) return;
         bar = document.createElement('div');
         bar.className = 'cms-bar';
         bar.setAttribute('role', 'toolbar');
@@ -183,23 +197,38 @@
         btnToggle = button('Upravit stránku', 'primary', startEditing);
         btnSave = button('Uložit', 'save', save);
         btnCancel = button('Zrušit', 'ghost', cancel);
+        btnLogout = button('Odhlásit', 'ghost', logout);
+        userEl = document.createElement('span');
+        userEl.className = 'cms-user';
+        userEl.textContent = user && (user.name || user.surname) ? ((user.name || '') + ' ' + (user.surname || '')).trim() : '';
+        bar.appendChild(userEl);
         bar.appendChild(statusEl);
         bar.appendChild(btnToggle);
         bar.appendChild(btnCancel);
         bar.appendChild(btnSave);
+        bar.appendChild(btnLogout);
         document.body.appendChild(bar);
         renderBar();
         buildTools();
+    }
+
+    function removeBar() {
+        if (!bar) return;
+        bar.parentNode.removeChild(bar);
+        bar = null;
     }
 
     function renderBar() {
         btnToggle.style.display = editing ? 'none' : '';
         btnSave.style.display = editing ? '' : 'none';
         btnCancel.style.display = editing ? '' : 'none';
+        btnLogout.style.display = editing ? 'none' : '';
     }
 
     /* Pomocná tlačítka: změna odkazu a přidání novinky. */
     function buildTools() {
+        if (toolsBuilt) return;
+        toolsBuilt = true;
         $all('[data-edit-href]').forEach(function (link) {
             var tool = document.createElement('span');
             tool.className = 'cms-tool';
@@ -305,22 +334,16 @@
         var data = collect();
         btnSave.disabled = btnCancel.disabled = true;
         setStatus('Ukládám…');
-        fetch(API + '/edit/save_section.php', {
+        fetch(API + '/save.php', {
             method: 'POST',
-            credentials: 'include',
+            credentials: 'same-origin',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-                section: SECTION,
-                data_cz: data,
-                data_en: state.data_en,
-                styles: state.styles,
-                is_visible: state.is_visible
-            })
+            body: JSON.stringify({ data: data })
         })
             .then(function (r) { return r.json(); })
             .then(function (res) {
                 if (!res || !res.success) throw new Error(res && res.message ? res.message : 'Uložení se nezdařilo.');
-                state.data_cz = data;
+                state.fields = data;
                 stopEditing();
                 apply(data);
                 setStatus('Uloženo.');
@@ -331,11 +354,101 @@
             .then(function () { btnSave.disabled = btnCancel.disabled = false; });
     }
 
-    function checkPermission() {
-        return fetch(API + '/admin/auth/me.php', { credentials: 'include' })
+    /* Vrací přihlášeného uživatele (objekt), nebo null. */
+    function currentUser() {
+        return fetch(API + '/me.php', { credentials: 'same-origin', cache: 'no-store' })
             .then(function (r) { return r.json(); })
-            .then(function (res) { return !!(res && res.success && res.user && res.user.can_edit_web === true); })
-            .catch(function () { return false; });
+            .then(function (res) {
+                setupRequired = !!(res && res.setup_required);
+                return res && res.success && res.user ? res.user : null;
+            })
+            .catch(function () { return null; });
+    }
+
+    function canEdit(user) { return !!(user && user.can_edit_web === true); }
+
+    /* ---------------- Přihlášení a odhlášení ---------------- */
+
+    function closeLogin() {
+        if (!loginModal) return;
+        loginModal.parentNode.removeChild(loginModal);
+        loginModal = null;
+        if (location.hash === '#admin') history.replaceState(null, '', location.pathname + location.search);
+    }
+
+    var setupRequired = false;
+
+    function openLogin() {
+        injectStyles();
+        if (bar) { setStatus('Jste přihlášen(a).'); return; }
+        if (loginModal) return;
+        var setup = setupRequired;
+        loginModal = document.createElement('div');
+        loginModal.className = 'cms-modal';
+        loginModal.innerHTML = ''
+            + '<form role="dialog" aria-modal="true" aria-labelledby="cms-login-title" novalidate>'
+            + '<h2 id="cms-login-title">' + (setup ? 'Založení administrátora' : 'Administrace') + '</h2>'
+            + '<p class="sub">' + (setup
+                ? 'Zatím neexistuje žádný účet. Založte první účet administrátora tohoto webu.'
+                : 'Přihlaste se účtem administrace webu projekty.cendai.cz.') + '</p>'
+            + (setup ? '<label for="cms-name">Jméno a příjmení</label><input id="cms-name" name="fullname" type="text" autocomplete="name" required>' : '')
+            + '<label for="cms-email">E-mail</label>'
+            + '<input id="cms-email" name="email" type="email" autocomplete="username" required>'
+            + '<label for="cms-pass">Heslo' + (setup ? ' (alespoň 10 znaků)' : '') + '</label>'
+            + '<input id="cms-pass" name="password" type="password" autocomplete="' + (setup ? 'new-password' : 'current-password') + '" required>'
+            + (setup ? '<label for="cms-pass2">Heslo znovu</label><input id="cms-pass2" name="password2" type="password" autocomplete="new-password" required>' : '')
+            + '<p class="err" role="alert"></p>'
+            + '<div class="row"><button type="button" class="no">Zavřít</button><button type="submit" class="go">' + (setup ? 'Založit účet' : 'Přihlásit') + '</button></div>'
+            + '</form>';
+        document.body.appendChild(loginModal);
+        var form = loginModal.querySelector('form');
+        var err = loginModal.querySelector('.err');
+        var go = loginModal.querySelector('.go');
+        loginModal.querySelector('.no').addEventListener('click', closeLogin);
+        loginModal.addEventListener('click', function (e) { if (e.target === loginModal) closeLogin(); });
+        loginModal.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeLogin(); });
+        form.addEventListener('submit', function (e) {
+            e.preventDefault();
+            var email = form.email.value.trim();
+            var password = form.password.value;
+            if (!email || !password) { err.textContent = 'Vyplňte e-mail a heslo.'; return; }
+            var body = { email: email, password: password };
+            if (setup) {
+                body.name = form.fullname.value.trim();
+                if (!body.name) { err.textContent = 'Vyplňte jméno.'; return; }
+                if (password.length < 10) { err.textContent = 'Heslo musí mít alespoň 10 znaků.'; return; }
+                if (password !== form.password2.value) { err.textContent = 'Hesla se neshodují.'; return; }
+            }
+            go.disabled = true;
+            err.textContent = '';
+            fetch(API + (setup ? '/setup.php' : '/login.php'), {
+                method: 'POST',
+                credentials: 'same-origin',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(body)
+            })
+                .then(function (r) { return r.json(); })
+                .then(function (res) {
+                    if (!res || !res.success) throw new Error(res && res.message ? res.message : 'Přihlášení se nezdařilo.');
+                    setupRequired = false;
+                    closeLogin();
+                    buildBar(res.user);
+                    setStatus(setup ? 'Účet administrátora založen.' : 'Přihlášeno.');
+                })
+                .catch(function (ex) {
+                    err.textContent = ex && ex.message && ex.message !== 'Failed to fetch'
+                        ? ex.message : 'Nepodařilo se spojit se serverem.';
+                })
+                .then(function () { go.disabled = false; });
+        });
+        (setup ? form.fullname : form.email).focus();
+    }
+
+    function logout() {
+        if (editing) return;
+        fetch(API + '/logout.php', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: '{}' })
+            .catch(function () {})
+            .then(function () { removeBar(); });
     }
 
     function init() {
@@ -347,7 +460,14 @@
         window.addEventListener('beforeunload', function (e) {
             if (editing) { e.preventDefault(); e.returnValue = ''; }
         });
-        Promise.all([load(), checkPermission()]).then(function (r) { if (r[1]) buildBar(); });
+        $all('[data-cms-login]').forEach(function (a) {
+            a.addEventListener('click', function (e) { e.preventDefault(); openLogin(); });
+        });
+        Promise.all([load(), currentUser()]).then(function (r) {
+            if (canEdit(r[1])) buildBar(r[1]);
+            else if (location.hash === '#admin') openLogin();
+        });
+        window.addEventListener('hashchange', function () { if (location.hash === '#admin') openLogin(); });
     }
 
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);

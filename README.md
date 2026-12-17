@@ -8,15 +8,28 @@ Grafika vychází z hlavního webu [cendai.cz](https://cendai.cz); menu odkazuje
 
 Nasazení: obsah repozitáře nahrát do kořene webu pro doménu `projekty.cendai.cz`.
 
-## Redakční úpravy
+## Administrace (samostatná, nezávislá na cendai.cz)
 
-Texty, odkazy a novinky lze upravovat přímo na stránce. Úpravy využívají redakční systém
-hlavního webu cendai.cz (sekce `projekty` v tabulce `site_sections`, změny se logují do `site_changes_logs`):
+Web má vlastní administraci: vlastní účty, přihlášení i úložiště obsahu. Databázi nepotřebuje,
+stačí PHP 7.4+ a možnost zápisu do složky `data/`.
 
-1. Přihlaste se do administrace na https://cendai.cz (účet s oprávněním upravovat web).
-2. Ve stejném prohlížeči otevřete https://projekty.cendai.cz – vpravo dole se zobrazí „Upravit stránku“.
-3. Upravte texty, případně „Odkaz…“ / „+ Přidat novinku“, a dejte „Uložit“.
+**První spuštění:** v patičce klikněte na „Administrace“ (nebo otevřete `…/#admin`). Dokud
+neexistuje žádný účet, okno nabídne založení prvního administrátora (jméno, e-mail, heslo
+alespoň 10 znaků). Poté se založení zablokuje a okno slouží jen k přihlášení.
 
-Na straně cendai.cz je k tomu potřeba, aby `api/admin/auth/session.php` povoloval původ
-`https://projekty.cendai.cz` (CORS) a `api/edit/save_section.php` uměl sekci `projekty` založit.
-Skript: `assets/projekty-edit.js`.
+**Úpravy:** po přihlášení je vpravo dole lišta „Upravit stránku“ – texty se upravují přímo
+na stránce, „Odkaz…“ mění adresu tlačítka, „+ Přidat novinku“ přidá novinku; „Uložit“ uloží.
+
+Struktura:
+
+- `api/` – PHP rozhraní (`content.php` čtení, `save.php` uložení, `login.php`, `logout.php`, `me.php`, `setup.php`)
+- `assets/projekty-edit.js` – redakční režim a přihlašovací okno
+- `data/` – obsah (`content.php`), účty (`users.php`), záznam změn (`changes.php`).
+  Soubory začínají `<?php exit; ?>`, takže je nelze stáhnout ani bez `.htaccess`.
+  Do repozitáře se neukládají; **při nahrávání nové verze webu složku `data/` na serveru nepřepisujte.**
+
+Ochrana: hesla jsou uložena jako hash, přihlášení je omezeno na 5 chybných pokusů za 15 minut
+z jedné adresy, zápis je možný jen z téhož webu (kontrola původu, cookie SameSite=Strict).
+Obsah se při zobrazení čistí od nepovolených značek a skriptů.
+
+Další účet zatím nelze přidat přes web; případné přidání nebo obnovu hesla připraví správce webu.
