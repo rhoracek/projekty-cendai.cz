@@ -1,7 +1,7 @@
 /*
  * Komentáře a poznámky k projektům (projekty.cendai.cz).
  *
- * Každý projekt má v HTML blok <details class="comments" data-comments="klíč">.
+ * Každý projekt má v HTML blok <section class="comments" data-comments="klíč">.
  * Skript do něj načte komentáře a formulář pro vložení nového.
  * Jméno a e-mail jsou nepovinné; e-mail se veřejně nezobrazuje (vidí ho jen administrátor).
  *
@@ -166,7 +166,7 @@
     }
 
     function init() {
-        var boxes = $all('details.comments[data-comments]');
+        var boxes = $all('.comments[data-comments]');
         boxes.forEach(function (box) {
             var body = box.querySelector('.comments-body');
             body.appendChild(el('ul', { 'class': 'comment-list', 'aria-live': 'polite' }));

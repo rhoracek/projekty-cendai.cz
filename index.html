@@ -112,14 +112,10 @@
             background: #dbeafe; color: #1d4ed8;
         }
         .comments { margin-top: 1rem; border: 1px solid #e2e8f0; border-radius: .75rem; background: #fff; }
-        .comments summary {
-            cursor: pointer; padding: 1rem 1.25rem; font-weight: 700; color: #0f172a; list-style: none;
-            display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+        .comments-title {
+            margin: 0; padding: 1rem 1.25rem; border-bottom: 1px solid #e2e8f0; font-size: 1rem; font-weight: 700; color: #0f172a;
+            display: flex; align-items: center; gap: .6rem;
         }
-        .comments summary::-webkit-details-marker { display: none; }
-        .comments summary::after { content: "+"; font-size: 1.25rem; line-height: 1; color: #2563eb; margin-left: auto; }
-        .comments[open] summary::after { content: "−"; }
-        .comments[open] summary { border-bottom: 1px solid #e2e8f0; }
         .comments .count { font-size: .8rem; font-weight: 700; color: #1d4ed8; background: #dbeafe; border-radius: 9999px; padding: .05rem .55rem; }
         .comments .count:empty { display: none; }
         .comments-body { padding: 1rem 1.25rem 1.25rem; }
@@ -215,10 +211,10 @@
                         <li class="empty">Novinky k projektu zatím nebyly zveřejněny.</li>
                     </ul>
                 </details>
-                <details class="comments" data-comments="ipodani">
-                    <summary>Komentáře a poznámky k projektu iPodání <span class="count" aria-hidden="true"></span></summary>
+                <section class="comments" data-comments="ipodani" aria-labelledby="comments-ipodani-title">
+                    <h3 class="comments-title" id="comments-ipodani-title">Komentáře a poznámky k projektu iPodání <span class="count" aria-hidden="true"></span></h3>
                     <div class="comments-body"></div>
-                </details>
+                </section>
             </div>
         </article>
 
@@ -250,10 +246,10 @@
                         <li class="empty">Novinky k projektu zatím nebyly zveřejněny.</li>
                     </ul>
                 </details>
-                <details class="comments" data-comments="ispis">
-                    <summary>Komentáře a poznámky k projektu iSpis <span class="count" aria-hidden="true"></span></summary>
+                <section class="comments" data-comments="ispis" aria-labelledby="comments-ispis-title">
+                    <h3 class="comments-title" id="comments-ispis-title">Komentáře a poznámky k projektu iSpis <span class="count" aria-hidden="true"></span></h3>
                     <div class="comments-body"></div>
-                </details>
+                </section>
             </div>
         </article>
 
@@ -307,10 +303,10 @@
                         <li class="empty">Novinky k projektu zatím nebyly zveřejněny.</li>
                     </ul>
                 </details>
-                <details class="comments" data-comments="isoud">
-                    <summary>Komentáře a poznámky k projektu iSoud <span class="count" aria-hidden="true"></span></summary>
+                <section class="comments" data-comments="isoud" aria-labelledby="comments-isoud-title">
+                    <h3 class="comments-title" id="comments-isoud-title">Komentáře a poznámky k projektu iSoud <span class="count" aria-hidden="true"></span></h3>
                     <div class="comments-body"></div>
-                </details>
+                </section>
             </div>
         </article>
     </main>
