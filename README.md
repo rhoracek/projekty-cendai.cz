@@ -32,4 +32,17 @@ Ochrana: hesla jsou uložena jako hash, přihlášení je omezeno na 5 chybných
 z jedné adresy, zápis je možný jen z téhož webu (kontrola původu, cookie SameSite=Strict).
 Obsah se při zobrazení čistí od nepovolených značek a skriptů.
 
+## Komentáře a poznámky
+
+Každý projekt má sekci „Komentáře a poznámky“. Návštěvník napíše text; jméno a e-mail jsou nepovinné.
+Veřejně se zobrazí jméno (nebo „Anonymní návštěvník“), datum a text – **e-mail se nezveřejňuje**,
+vidí ho jen přihlášený administrátor. Administrátor může komentář smazat (zapíše se do záznamu změn).
+
+- Ochrana proti spamu: nejvýše 5 komentářů za 10 minut z jedné adresy, skryté pole pro roboty, max. 3 000 znaků.
+- Text se zobrazuje jako prostý text (bez HTML).
+- Předběžné schvalování: v `api/_lib.php` nastavte `COMMENTS_REQUIRE_APPROVAL = true` – nové
+  komentáře se pak zobrazí až po kliknutí na „Schválit“.
+- Data: `data/comments.php`. API: `api/comments.php`, `api/comment_add.php`, `api/comment_admin.php`.
+- Skript: `assets/projekty-comments.js`.
+
 Další účet zatím nelze přidat přes web; případné přidání nebo obnovu hesla připraví správce webu.

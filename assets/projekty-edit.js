@@ -210,12 +210,14 @@
         document.body.appendChild(bar);
         renderBar();
         buildTools();
+        document.dispatchEvent(new CustomEvent('projekty:auth', { detail: { loggedIn: true } }));
     }
 
     function removeBar() {
         if (!bar) return;
         bar.parentNode.removeChild(bar);
         bar = null;
+        document.dispatchEvent(new CustomEvent('projekty:auth', { detail: { loggedIn: false } }));
     }
 
     function renderBar() {

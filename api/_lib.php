@@ -195,3 +195,55 @@ function login_reset()
     unset($attempts[client_ip()]);
     data_write('login_attempts', $attempts);
 }
+
+/* ---------------- Komentáře a poznámky ---------------- */
+
+const COMMENT_PROJECTS = ['ipodani', 'ispis', 'isoud'];
+const COMMENT_MAX_TEXT = 3000;
+const COMMENT_RATE_MAX = 5;      // nejvýše 5 komentářů …
+const COMMENT_RATE_WINDOW = 600; // … za 10 minut z jedné adresy
+// true = nový komentář se zobrazí až po schválení administrátorem
+const COMMENTS_REQUIRE_APPROVAL = false;
+
+function comments_all()
+{
+    $c = data_read('comments', []);
+    return isset($c['comments']) && is_array($c['comments']) ? $c['comments'] : [];
+}
+
+function comments_save($list)
+{
+    return data_write('comments', ['comments' => array_values($list)]);
+}
+
+function comment_public($c)
+{
+    return [
+        'id' => $c['id'],
+        'project' => $c['project'],
+        'name' => $c['name'],
+        'text' => $c['text'],
+        'created_at' => $c['created_at'],
+    ];
+}
+
+function comment_rate_limited()
+{
+    $rate = data_read('comment_rate', []);
+    $now = time();
+    foreach ($rate as $ip => $list) {
+        $rate[$ip] = array_values(array_filter($list, function ($t) use ($now) {
+            return $t > $now - COMMENT_RATE_WINDOW;
+        }));
+        if (!$rate[$ip]) {
+            unset($rate[$ip]);
+        }
+    }
+    $key = hash('sha256', client_ip());
+    if (count($rate[$key] ?? []) >= COMMENT_RATE_MAX) {
+        return true;
+    }
+    $rate[$key][] = $now;
+    data_write('comment_rate', $rate);
+    return false;
+}

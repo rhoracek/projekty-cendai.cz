@@ -111,6 +111,45 @@
             font-size: .75rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase;
             background: #dbeafe; color: #1d4ed8;
         }
+        .comments { margin-top: 1rem; border: 1px solid #e2e8f0; border-radius: .75rem; background: #fff; }
+        .comments summary {
+            cursor: pointer; padding: 1rem 1.25rem; font-weight: 700; color: #0f172a; list-style: none;
+            display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+        }
+        .comments summary::-webkit-details-marker { display: none; }
+        .comments summary::after { content: "+"; font-size: 1.25rem; line-height: 1; color: #2563eb; margin-left: auto; }
+        .comments[open] summary::after { content: "−"; }
+        .comments[open] summary { border-bottom: 1px solid #e2e8f0; }
+        .comments .count { font-size: .8rem; font-weight: 700; color: #1d4ed8; background: #dbeafe; border-radius: 9999px; padding: .05rem .55rem; }
+        .comments .count:empty { display: none; }
+        .comments-body { padding: 1rem 1.25rem 1.25rem; }
+        .comment-list { list-style: none; margin: 0 0 1.25rem; padding: 0; }
+        .comment-list li { padding: .85rem 0; border-bottom: 1px solid #f1f5f9; }
+        .comment-list li:last-child { border-bottom: 0; }
+        .comment-list .meta { display: flex; flex-wrap: wrap; gap: .25rem .75rem; align-items: baseline; font-size: .8rem; color: #64748b; }
+        .comment-list .who { font-weight: 700; color: #0f172a; font-size: .9rem; }
+        .comment-list .text { margin: .35rem 0 0; color: #334155; white-space: pre-line; overflow-wrap: anywhere; }
+        .comment-list .empty { color: #64748b; font-style: italic; }
+        .comment-list .pending { color: #b45309; font-weight: 700; }
+        .comment-list .admin { display: inline-flex; gap: .4rem; margin-left: auto; }
+        .comment-list .admin button { border: 1px solid #e2e8f0; background: #fff; border-radius: .4rem; padding: .15rem .6rem; font: 600 .75rem system-ui, sans-serif; cursor: pointer; color: #334155; }
+        .comment-list .admin button.del { color: #b91c1c; border-color: #fecaca; }
+        .comment-form { display: grid; gap: .75rem; grid-template-columns: 1fr 1fr; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: .75rem; padding: 1rem; }
+        .comment-form h4 { grid-column: 1 / -1; margin: 0; font-size: 1rem; }
+        .comment-form label { display: block; font-size: .8rem; font-weight: 700; color: #334155; margin-bottom: .25rem; }
+        .comment-form .opt { font-weight: 500; color: #64748b; }
+        .comment-form input, .comment-form textarea { width: 100%; padding: .6rem .75rem; border: 1px solid #cbd5e1; border-radius: .5rem; font: inherit; font-size: .95rem; background: #fff; }
+        .comment-form textarea { min-height: 6.5rem; resize: vertical; }
+        .comment-form input:focus, .comment-form textarea:focus { outline: 2px solid #2563eb; outline-offset: 1px; border-color: #2563eb; }
+        .comment-form .full { grid-column: 1 / -1; }
+        .comment-form .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+        .comment-form .note { grid-column: 1 / -1; margin: 0; font-size: .8rem; color: #64748b; }
+        .comment-form .actions-row { grid-column: 1 / -1; display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
+        .comment-form button { border: 0; border-radius: .6rem; padding: .65rem 1.25rem; background: #2563eb; color: #fff; font: 700 .9rem system-ui, sans-serif; cursor: pointer; }
+        .comment-form button[disabled] { opacity: .6; cursor: wait; }
+        .comment-form .msg { font-size: .85rem; color: #334155; }
+        .comment-form .msg.err { color: #dc2626; }
+        @media (max-width: 640px) { .comment-form { grid-template-columns: 1fr; } }
         .admin-link { color: #94a3b8; text-decoration: none; }
         .admin-link:hover { color: #2563eb; text-decoration: underline; }
         footer { border-top: 1px solid #e2e8f0; padding: 2rem 1.5rem; text-align: center; color: #64748b; font-size: .875rem; }
@@ -176,6 +215,10 @@
                         <li class="empty">Novinky k projektu zatím nebyly zveřejněny.</li>
                     </ul>
                 </details>
+                <details class="comments" data-comments="ipodani">
+                    <summary>Komentáře a poznámky k projektu iPodání <span class="count" aria-hidden="true"></span></summary>
+                    <div class="comments-body"></div>
+                </details>
             </div>
         </article>
 
@@ -206,6 +249,10 @@
                     <ul class="news-list" data-edit="ispis.news" data-edit-type="html">
                         <li class="empty">Novinky k projektu zatím nebyly zveřejněny.</li>
                     </ul>
+                </details>
+                <details class="comments" data-comments="ispis">
+                    <summary>Komentáře a poznámky k projektu iSpis <span class="count" aria-hidden="true"></span></summary>
+                    <div class="comments-body"></div>
                 </details>
             </div>
         </article>
@@ -260,6 +307,10 @@
                         <li class="empty">Novinky k projektu zatím nebyly zveřejněny.</li>
                     </ul>
                 </details>
+                <details class="comments" data-comments="isoud">
+                    <summary>Komentáře a poznámky k projektu iSoud <span class="count" aria-hidden="true"></span></summary>
+                    <div class="comments-body"></div>
+                </details>
             </div>
         </article>
     </main>
@@ -268,5 +319,6 @@
         © Cendai – Centrum pro digitalizaci a umělou inteligenci v justici · <a href="mailto:office@cendai.cz">office@cendai.cz</a> · <a href="#admin" data-cms-login class="admin-link">Administrace</a>
     </footer>
     <script src="/assets/projekty-edit.js" defer></script>
+    <script src="/assets/projekty-comments.js" defer></script>
 </body>
 </html>
